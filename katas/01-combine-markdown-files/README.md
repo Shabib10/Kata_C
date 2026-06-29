@@ -20,13 +20,13 @@ between files; Claude Code reads both and writes the result.
 
 ## Success criteria
 
-- [ ] `announcement.md` exists in this folder.
-- [ ] It includes the date, time, venue, and RSVP link from `event-details.md`.
-- [ ] It is under 150 words and has a single `#` title.
-- [ ] It contains **no** details that aren't in `event-details.md`.
+- [x] `announcement.md` exists in this folder.
+- [x] It includes the date, time, venue, and RSVP link from `event-details.md`.
+- [x] It is under 150 words and has a single `#` title.
+- [x] It contains **no** details that aren't in `event-details.md`.
 - [ ] After you edit `event-details.md`, a regenerated `announcement.md` reflects the change.
 
 ## Stretch goals
 
 - Ask for **three different versions** of the hook line and pick your favourite.
-- Ask Claude to also produce a `slack-post.md` — same content, formatted for Slack.
+- [x] Ask Claude to also produce a `slack-post.md` — same content, formatted for Slack. *(produced as `VIPletter.md`)*
