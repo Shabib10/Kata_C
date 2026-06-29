@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build With Claude Code, One Kata at a Time</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    :root {
+      --off-white:  #F5F3EE;
+      --ink:        #1A1917;
+      --ink-mid:    #6B6760;
+      --rule:       #D0CCC4;
+      --accent:     #B85234;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      background-color: var(--off-white);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", "Times", serif;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 4rem 2rem 5rem;
+    }
+
+    /* ── Poster shell ── */
+    .poster {
+      width: 100%;
+      max-width: 660px;
+    }
+
+    /* ── Animation helpers ── */
+    .anim {
+      opacity: 0;
+      animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .d1  { animation-delay: 0.05s; }
+    .d2  { animation-delay: 0.22s; }
+    .d3  { animation-delay: 0.38s; }
+    .d4  { animation-delay: 0.54s; }
+    .d5  { animation-delay: 0.68s; }
+    .d6  { animation-delay: 0.82s; }
+    .d7  { animation-delay: 0.94s; }
+    .d8  { animation-delay: 1.06s; }
+    .d9  { animation-delay: 1.18s; }
+    .d10 { animation-delay: 1.30s; }
+    .d11 { animation-delay: 1.42s; }
+    .d12 { animation-delay: 1.54s; }
+
+    /* ── Rules ── */
+    .rule {
+      display: block;
+      height: 1px;
+      background-color: var(--ink);
+      border: none;
+    }
+
+    .rule--accent {
+      height: 2px;
+      background-color: var(--accent);
+    }
+
+    .rule--light {
+      background-color: var(--rule);
+    }
+
+    /* ── Header band ── */
+    .header {
+      margin-bottom: 2.75rem;
+    }
+
+    .rule--accent {
+      margin-bottom: 1.5rem;
+    }
+
+    .event-label {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ── Title block ── */
+    .title-block {
+      margin-bottom: 2.25rem;
+    }
+
+    .title {
+      font-size: clamp(2.1rem, 6.5vw, 3.4rem);
+      font-weight: normal;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin-bottom: 0;
+    }
+
+    /* ── Hook ── */
+    .hook {
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: #42403C;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Divider with label ── */
+    .divider {
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Meta grid ── */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--rule);
+      margin-bottom: 2.75rem;
+    }
+
+    .meta-cell {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .meta-cell:nth-child(odd) {
+      padding-right: 2rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .meta-cell:nth-child(even) {
+      padding-left: 2rem;
+    }
+
+    /* Remove bottom border from final row */
+    .meta-cell:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      margin-bottom: 0.4rem;
+    }
+
+    .meta-value {
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    /* ── Prerequisites ── */
+    .pre-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .pre-label {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      margin-bottom: 0.8rem;
+    }
+
+    .pre-items {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .pre-items li {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .pre-items li + li::before {
+      content: " · ";
+      color: var(--rule);
+      padding: 0 0.3em;
+    }
+
+    /* ── Status strip ── */
+    .status-strip {
+      background-color: var(--ink);
+      color: var(--off-white);
+      padding: 0.8rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .status-left,
+    .status-right {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .status-mark {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      margin-right: 0.55em;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    /* ── RSVP block ── */
+    .rsvp-block {
+      margin-bottom: 2.75rem;
+    }
+
+    .rsvp-link {
+      display: inline-block;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.8rem 2.2rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .rsvp-link:hover {
+      background-color: var(--accent);
+      color: var(--off-white);
+    }
+
+    /* ── Footer ── */
+    .footer-rule {
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-text {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="poster">
+
+    <!-- Top accent rule -->
+    <hr class="rule rule--accent anim d1" style="margin-bottom:1.5rem;">
+
+    <!-- Event label -->
+    <p class="event-label anim d2" style="margin-bottom:2.75rem;">
+      Central London &nbsp;·&nbsp; LON9 CCCL &mdash; Claude Code Kata
+    </p>
+
+    <!-- Title -->
+    <h1 class="title anim d3" style="margin-bottom:2.25rem;">
+      Build With Claude Code,<br>One Kata at a Time
+    </h1>
+
+    <!-- Hook -->
+    <p class="hook anim d4">
+      Skip the slides &mdash; spend the evening actually shipping with Claude&nbsp;Code.
+    </p>
+
+    <!-- Divider -->
+    <hr class="rule anim d5" style="margin-bottom:2.5rem;">
+
+    <!-- Meta grid -->
+    <div class="meta-grid">
+
+      <div class="meta-cell anim d6">
+        <p class="meta-label">Date</p>
+        <p class="meta-value">Monday, 29 June 2026</p>
+      </div>
+
+      <div class="meta-cell anim d6">
+        <p class="meta-label">Time</p>
+        <p class="meta-value">6:00&ndash;8:30 PM</p>
+      </div>
+
+      <div class="meta-cell anim d7">
+        <p class="meta-label">Venue</p>
+        <p class="meta-value">Vonage office<br>Shoreditch, London</p>
+      </div>
+
+      <div class="meta-cell anim d7">
+        <p class="meta-label">Admission</p>
+        <p class="meta-value">Free to attend</p>
+      </div>
+
+    </div>
+
+    <!-- Prerequisites -->
+    <div class="pre-section anim d8">
+      <p class="pre-label">Prerequisites</p>
+      <ul class="pre-items">
+        <li>Claude Code installed &amp; authenticated</li>
+        <li>GitHub account</li>
+        <li>git</li>
+        <li>gh CLI</li>
+        <li>VS Code</li>
+      </ul>
+    </div>
+
+    <!-- Thin rule -->
+    <hr class="rule rule--light anim d9" style="margin-bottom:2.25rem;">
+
+    <!-- Status strip -->
+    <div class="status-strip anim d10">
+      <span class="status-left">
+        <span class="status-mark"></span>Event is full
+      </span>
+      <span class="status-right">Waitlist spots open up</span>
+    </div>
+
+    <!-- RSVP -->
+    <div class="rsvp-block anim d11">
+      <a class="rsvp-link"
+         href="https://luma.com/cccl.lon9"
+         target="_blank"
+         rel="noopener noreferrer">
+        Join Waitlist &nbsp;&mdash;&nbsp; luma.com/cccl.lon9
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <hr class="rule footer-rule anim d12">
+    <p class="footer-text anim d12" style="margin-top:1rem;">
+      <span>Free event &nbsp;&middot;&nbsp; Shoreditch, London</span>
+      <span>June 2026</span>
+    </p>
+
+  </main>
+
+</body>
+</html>

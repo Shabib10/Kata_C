@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LON9 CCCL — Claude Code Kata</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f0f1a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      padding: 2rem;
+    }
+
+    .poster {
+      background: #1a1a2e;
+      border: 1px solid #2e2e50;
+      border-radius: 20px;
+      max-width: 640px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(99, 102, 241, 0.15);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      padding: 3rem 2.5rem 2.5rem;
+      position: relative;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: #1a1a2e;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: #e0e7ff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .header h1 {
+      color: #fff;
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .header .hook {
+      color: #c7d2fe;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .body {
+      padding: 2.5rem 2.5rem 2rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .meta-card {
+      background: #12122a;
+      border: 1px solid #2e2e50;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+    }
+
+    .meta-card .label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6366f1;
+      margin-bottom: 0.35rem;
+    }
+
+    .meta-card .value {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .description {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      background: #12122a;
+      border: 1px solid #2e2e50;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    .status-bar {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 10px;
+      padding: 0.75rem 1.1rem;
+      color: #fca5a5;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-bar::before {
+      content: "●";
+      color: #ef4444;
+      font-size: 0.6rem;
+    }
+
+    .cta {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      letter-spacing: 0.01em;
+      transition: opacity 0.2s;
+    }
+
+    .cta:hover { opacity: 0.88; }
+
+    .footer {
+      text-align: center;
+      padding: 1.25rem 2.5rem 1.75rem;
+      color: #3f3f6e;
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="header">
+      <div class="tag">Central London &nbsp;·&nbsp; LON9 CCCL</div>
+      <h1>Build With Claude Code,<br>One Kata at a Time</h1>
+      <p class="hook">Skip the slides — spend the evening actually shipping with Claude Code.</p>
+    </div>
+
+    <div class="body">
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="label">When</div>
+          <div class="value">Monday<br>29 June 2026<br>6:00 – 8:30 PM</div>
+        </div>
+        <div class="meta-card">
+          <div class="label">Where</div>
+          <div class="value">Vonage office<br>Shoreditch<br>London</div>
+        </div>
+      </div>
+
+      <p class="description">
+        Join us for <strong style="color:#e2e8f0;">Claude Code Kata</strong> — a hands-on workshop of short exercises.
+        Each kata takes under five minutes, and the goal is simple: complete every one.
+        It's free.
+      </p>
+
+      <div class="badge-row">
+        <span class="badge">Claude Code</span>
+        <span class="badge">GitHub account</span>
+        <span class="badge">git</span>
+        <span class="badge">gh CLI</span>
+        <span class="badge">VS Code</span>
+      </div>
+
+      <div class="status-bar">Event is full — waitlist spots open up</div>
+
+      <a class="cta" href="https://luma.com/cccl.lon9">Join the waitlist →</a>
+    </div>
+
+    <div class="footer">luma.com/cccl.lon9</div>
+  </div>
+</body>
+</html>
